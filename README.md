@@ -1,9 +1,10 @@
 # PCRAN: Predictive Crowd-Risk-Aware Navigation
 
 Animated trajectories of **PCRAN** (Predictive Crowd-Risk-Aware Navigation)
-flying 4 UAVs to their goals in time-varying crowd environments. Each
-animation is a deterministic replay of one evaluation episode in which
-**all 4 UAVs reach their goals**.
+flying 4 UAVs to their goals in time-varying crowd environments. Every
+animation below is a deterministic replay of one evaluation episode in which
+**all 4 UAVs reach their goals**, so the comparison focuses purely on *how*
+they fly — in particular, how much crowd they fly over.
 
 ## What you are seeing
 
@@ -15,29 +16,73 @@ animation is a deterministic replay of one evaluation episode in which
   ending when that UAV reaches its goal.
 - **Dark-red open circles**: flight steps with instantaneous crowd risk above
   0.2 ("high-risk flight steps") — the crowd-exposure proxy used for
-  evaluation.
+  evaluation. The fewer circles, the less time spent over the crowd.
 - **Large dot**: current position; **star**: goal (dimmed once reached).
 
-## Trajectories
+All methods share the same scenario stream, the same safety layer (CBF-QP
+action correction) and greedy (no-exploration) control; they differ only in
+the routing layer, as described below.
 
-All episodes use the same configuration: risk-priced routing replanned every
-4 steps with a CNN 12-step crowd-risk forecast (planning layer), a learned
-MAPP cooperative controller (control layer), and CBF-QP action correction
-(safety layer).
+---
 
-![Trajectory 1](gifs/traj_gif_ep89.gif)
+## 1. PCRAN (ours) — `gifs/pcran/`
 
-![Trajectory 2](gifs/traj_gif_ep15.gif)
+Routing is replanned **every 4 steps** and priced by a **CNN forecast of the
+crowd-risk field 12 steps ahead**, so UAVs steer away from where the crowd
+*will be*, not where it is now.
 
-![Trajectory 3](gifs/traj_gif_ep10.gif)
+| | |
+|:---:|:---:|
+| ![ep2](gifs/pcran/pcran_ep2.gif) | ![ep4](gifs/pcran/pcran_ep4.gif) |
+| ![ep10](gifs/pcran/pcran_ep10.gif) | ![ep15](gifs/pcran/pcran_ep15.gif) |
+| ![ep16](gifs/pcran/pcran_ep16.gif) | ![ep20](gifs/pcran/pcran_ep20.gif) |
+| ![ep26](gifs/pcran/pcran_ep26.gif) | ![ep31](gifs/pcran/pcran_ep31.gif) |
+| ![ep35](gifs/pcran/pcran_ep35.gif) | ![ep40](gifs/pcran/pcran_ep40.gif) |
+| ![ep58](gifs/pcran/pcran_ep58.gif) | ![ep89](gifs/pcran/pcran_ep89.gif) |
 
-![Trajectory 4](gifs/traj_gif_ep16.gif)
+## 2. Learning baselines: MAPP & MATD3 — `gifs/baselines/`
 
-![Trajectory 5](gifs/traj_gif_ep58.gif)
+Crowd-blind controllers (MAPP / MATD3) with a passive length-only reference
+route replanned every 10 steps. They reach the goals but routinely fly
+across crowd regions — note the dense dark-red circles along the trails.
+
+**MAPP**
+
+| | |
+|:---:|:---:|
+| ![m2](gifs/baselines/mapp_ep2.gif) | ![m4](gifs/baselines/mapp_ep4.gif) |
+| ![m7](gifs/baselines/mapp_ep7.gif) | ![m14](gifs/baselines/mapp_ep14.gif) |
+| ![m26](gifs/baselines/mapp_ep26.gif) | |
+
+**MATD3**
+
+| | |
+|:---:|:---:|
+| ![t2](gifs/baselines/matd3_ep2.gif) | ![t14](gifs/baselines/matd3_ep14.gif) |
+| ![t24](gifs/baselines/matd3_ep24.gif) | ![t29](gifs/baselines/matd3_ep29.gif) |
+| ![t32](gifs/baselines/matd3_ep32.gif) | |
+
+## 3. No forecast (snapshot pricing) — `gifs/no-forecast/`
+
+Same controller and safety layer as PCRAN, but the route is priced with the
+**current** crowd-risk snapshot instead of a 12-step forecast. This isolates
+the value of *predicting* the crowd: routes avoid the crowd's present
+position, yet get overtaken by it as it moves — several episodes below
+(according to episode number, e.g. ep9, ep10, ep19) accumulate noticeably
+more high-risk steps than their PCRAN counterparts above.
+
+| | |
+|:---:|:---:|
+| ![n2](gifs/no-forecast/noforecast_ep2.gif) | ![n4](gifs/no-forecast/noforecast_ep4.gif) |
+| ![n9](gifs/no-forecast/noforecast_ep9.gif) | ![n10](gifs/no-forecast/noforecast_ep10.gif) |
+| ![n15](gifs/no-forecast/noforecast_ep15.gif) | ![n16](gifs/no-forecast/noforecast_ep16.gif) |
+| ![n19](gifs/no-forecast/noforecast_ep19.gif) | ![n28](gifs/no-forecast/noforecast_ep28.gif) |
+| ![n31](gifs/no-forecast/noforecast_ep31.gif) | ![n38](gifs/no-forecast/noforecast_ep38.gif) |
 
 ## Notes
 
 - Animations are 8 fps; each ends with a short hold showing the complete
-  trajectories.
+  trajectories. Episode number, per-step arrival count and high-risk step
+  count are shown in each title.
 - High-risk flight steps are counted with the same protocol as the paper's
   evaluation: instantaneous crowd risk above 0.2 per active flight step.
