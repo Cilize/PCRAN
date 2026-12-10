@@ -38,10 +38,8 @@ crowd-risk field 12 steps ahead**, so UAVs steer away from where the crowd
   <img src="gifs/pcran/pcran_ep15.gif" width="390"><br>
   <img src="gifs/pcran/pcran_ep16.gif" width="390">
   <img src="gifs/pcran/pcran_ep20.gif" width="390"><br>
-  <img src="gifs/pcran/pcran_ep26.gif" width="390">
   <img src="gifs/pcran/pcran_ep31.gif" width="390"><br>
   <img src="gifs/pcran/pcran_ep35.gif" width="390">
-  <img src="gifs/pcran/pcran_ep40.gif" width="390"><br>
   <img src="gifs/pcran/pcran_ep58.gif" width="390">
   <img src="gifs/pcran/pcran_ep89.gif" width="390">
 </p>## 2. Learning baselines: MAPP & MATD3 — `gifs/baselines/`
