@@ -31,16 +31,20 @@ Routing is replanned **every 4 steps** and priced by a **CNN forecast of the
 crowd-risk field 12 steps ahead**, so UAVs steer away from where the crowd
 *will be*, not where it is now.
 
-| | |
-|:---:|:---:|
-| ![ep2](gifs/pcran/pcran_ep2.gif) | ![ep4](gifs/pcran/pcran_ep4.gif) |
-| ![ep10](gifs/pcran/pcran_ep10.gif) | ![ep15](gifs/pcran/pcran_ep15.gif) |
-| ![ep16](gifs/pcran/pcran_ep16.gif) | ![ep20](gifs/pcran/pcran_ep20.gif) |
-| ![ep26](gifs/pcran/pcran_ep26.gif) | ![ep31](gifs/pcran/pcran_ep31.gif) |
-| ![ep35](gifs/pcran/pcran_ep35.gif) | ![ep40](gifs/pcran/pcran_ep40.gif) |
-| ![ep58](gifs/pcran/pcran_ep58.gif) | ![ep89](gifs/pcran/pcran_ep89.gif) |
-
-## 2. Learning baselines: MAPP & MATD3 — `gifs/baselines/`
+<p align="center">
+  <img src="gifs/pcran/pcran_ep2.gif" width="390">
+  <img src="gifs/pcran/pcran_ep4.gif" width="390"><br>
+  <img src="gifs/pcran/pcran_ep10.gif" width="390">
+  <img src="gifs/pcran/pcran_ep15.gif" width="390"><br>
+  <img src="gifs/pcran/pcran_ep16.gif" width="390">
+  <img src="gifs/pcran/pcran_ep20.gif" width="390"><br>
+  <img src="gifs/pcran/pcran_ep26.gif" width="390">
+  <img src="gifs/pcran/pcran_ep31.gif" width="390"><br>
+  <img src="gifs/pcran/pcran_ep35.gif" width="390">
+  <img src="gifs/pcran/pcran_ep40.gif" width="390"><br>
+  <img src="gifs/pcran/pcran_ep58.gif" width="390">
+  <img src="gifs/pcran/pcran_ep89.gif" width="390">
+</p>## 2. Learning baselines: MAPP & MATD3 — `gifs/baselines/`
 
 Crowd-blind controllers (MAPP / MATD3) with a passive length-only reference
 route replanned every 10 steps. They reach the goals but routinely fly
@@ -48,21 +52,21 @@ across crowd regions — note the dense dark-red circles along the trails.
 
 **MAPP**
 
-| | |
-|:---:|:---:|
-| ![m2](gifs/baselines/mapp_ep2.gif) | ![m4](gifs/baselines/mapp_ep4.gif) |
-| ![m7](gifs/baselines/mapp_ep7.gif) | ![m14](gifs/baselines/mapp_ep14.gif) |
-| ![m26](gifs/baselines/mapp_ep26.gif) | |
+<p align="center">
+  <img src="gifs/baselines/mapp_ep2.gif" width="390">
+  <img src="gifs/baselines/mapp_ep4.gif" width="390"><br>
+  <img src="gifs/baselines/mapp_ep7.gif" width="390">
+  <img src="gifs/baselines/mapp_ep14.gif" width="390"><br>
+  <img src="gifs/baselines/mapp_ep26.gif" width="390">
+</p>**MATD3**
 
-**MATD3**
-
-| | |
-|:---:|:---:|
-| ![t2](gifs/baselines/matd3_ep2.gif) | ![t14](gifs/baselines/matd3_ep14.gif) |
-| ![t24](gifs/baselines/matd3_ep24.gif) | ![t29](gifs/baselines/matd3_ep29.gif) |
-| ![t32](gifs/baselines/matd3_ep32.gif) | |
-
-## 3. No forecast (snapshot pricing) — `gifs/no-forecast/`
+<p align="center">
+  <img src="gifs/baselines/matd3_ep2.gif" width="390">
+  <img src="gifs/baselines/matd3_ep14.gif" width="390"><br>
+  <img src="gifs/baselines/matd3_ep24.gif" width="390">
+  <img src="gifs/baselines/matd3_ep29.gif" width="390"><br>
+  <img src="gifs/baselines/matd3_ep32.gif" width="390">
+</p>## 3. No forecast (snapshot pricing) — `gifs/no-forecast/`
 
 Same controller and safety layer as PCRAN, but the route is priced with the
 **current** crowd-risk snapshot instead of a 12-step forecast. This isolates
@@ -71,15 +75,18 @@ position, yet get overtaken by it as it moves — several episodes below
 (according to episode number, e.g. ep9, ep10, ep19) accumulate noticeably
 more high-risk steps than their PCRAN counterparts above.
 
-| | |
-|:---:|:---:|
-| ![n2](gifs/no-forecast/noforecast_ep2.gif) | ![n4](gifs/no-forecast/noforecast_ep4.gif) |
-| ![n9](gifs/no-forecast/noforecast_ep9.gif) | ![n10](gifs/no-forecast/noforecast_ep10.gif) |
-| ![n15](gifs/no-forecast/noforecast_ep15.gif) | ![n16](gifs/no-forecast/noforecast_ep16.gif) |
-| ![n19](gifs/no-forecast/noforecast_ep19.gif) | ![n28](gifs/no-forecast/noforecast_ep28.gif) |
-| ![n31](gifs/no-forecast/noforecast_ep31.gif) | ![n38](gifs/no-forecast/noforecast_ep38.gif) |
-
-## Notes
+<p align="center">
+  <img src="gifs/no-forecast/noforecast_ep2.gif" width="390">
+  <img src="gifs/no-forecast/noforecast_ep4.gif" width="390"><br>
+  <img src="gifs/no-forecast/noforecast_ep9.gif" width="390">
+  <img src="gifs/no-forecast/noforecast_ep10.gif" width="390"><br>
+  <img src="gifs/no-forecast/noforecast_ep15.gif" width="390">
+  <img src="gifs/no-forecast/noforecast_ep16.gif" width="390"><br>
+  <img src="gifs/no-forecast/noforecast_ep19.gif" width="390">
+  <img src="gifs/no-forecast/noforecast_ep28.gif" width="390"><br>
+  <img src="gifs/no-forecast/noforecast_ep31.gif" width="390">
+  <img src="gifs/no-forecast/noforecast_ep38.gif" width="390">
+</p>## Notes
 
 - Animations are 8 fps; each ends with a short hold showing the complete
   trajectories. Episode number, per-step arrival count and high-risk step
